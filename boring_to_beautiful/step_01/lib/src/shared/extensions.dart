@@ -3,10 +3,11 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart'; // Add this line.
 
 extension TypographyUtils on BuildContext {
   ThemeData get theme => Theme.of(this);
-  TextTheme get textTheme => theme.textTheme;
+  TextTheme get textTheme => GoogleFonts.montserratTextTheme(theme.textTheme); // Modify this line;
   ColorScheme get colors => theme.colorScheme;
   TextStyle? get displayLarge =>
       textTheme.displayLarge?.copyWith(color: colors.onSurface);
@@ -44,6 +45,7 @@ extension BreakpointUtils on BoxConstraints {
   bool get isTablet => maxWidth > 730;
   bool get isDesktop => maxWidth > 1200;
   bool get isMobile => !isTablet && !isDesktop;
+  
 }
 
 extension DurationString on String {
